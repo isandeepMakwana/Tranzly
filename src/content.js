@@ -386,12 +386,11 @@
     return target.element || null;
   }
 
-  function isElementInViewport(element) {
-    if (!element || typeof element.getBoundingClientRect !== "function") {
+  function rectIsInViewport(rect) {
+    if (!rect) {
       return false;
     }
 
-    const rect = element.getBoundingClientRect();
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
     const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 1200;
     return rect.width > 0
@@ -402,20 +401,28 @@
       && rect.left <= viewportWidth;
   }
 
-  function getTargetPriority(target) {
-    const element = getTargetElement(target);
+  function getElementRect(element) {
     if (!element || typeof element.getBoundingClientRect !== "function") {
+      return null;
+    }
+
+    return element.getBoundingClientRect();
+  }
+
+  function isElementInViewport(element) {
+    return rectIsInViewport(getElementRect(element));
+  }
+
+  function getTargetPriorityFromRect(rect) {
+    if (!rect) {
       return Number.MAX_SAFE_INTEGER;
     }
 
-    const rect = element.getBoundingClientRect();
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
-    const isVisible = isElementInViewport(element);
-
-    if (isVisible) {
+    if (rectIsInViewport(rect)) {
       return Math.max(0, rect.top);
     }
 
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
     const distanceFromViewport = rect.top < 0
       ? Math.abs(rect.bottom)
       : Math.abs(rect.top - viewportHeight);
@@ -424,11 +431,29 @@
   }
 
   function prioritizeTargets(targets) {
+    // getBoundingClientRect forces a synchronous reflow, so measure each element's box
+    // at most once per pass. Targets frequently share an element (a text node plus that
+    // element's title/value attributes), and the previous code also measured twice per
+    // target (once for priority, once for the viewport check).
+    const rectCache = new Map();
+    const rectForTarget = (target) => {
+      const element = getTargetElement(target);
+      if (!element) {
+        return null;
+      }
+
+      if (!rectCache.has(element)) {
+        rectCache.set(element, getElementRect(element));
+      }
+
+      return rectCache.get(element);
+    };
+
     return targets
       .map((target, index) => ({
         target,
         index,
-        priority: getTargetPriority(target)
+        priority: getTargetPriorityFromRect(rectForTarget(target))
       }))
       .sort((left, right) => left.priority - right.priority || left.index - right.index)
       .map(({ target }) => target);
