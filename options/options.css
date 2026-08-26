@@ -1,51 +1,51 @@
 :root {
   color-scheme: light;
-  --bg: #f4f8ff;
+  --bg: #f3f4f6;
   --panel: #ffffff;
-  --panel-muted: #f8fbff;
+  --panel-muted: #f8fafc;
   --field: #ffffff;
-  --text: #0f172a;
-  --muted: #5b667a;
-  --border: #dce4ef;
-  --border-strong: #c9d5e6;
-  --blue: #2473f6;
-  --blue-dark: #155bd4;
-  --blue-soft: #eaf3ff;
-  --green: #0c8f37;
-  --red: #d71920;
-  --red-soft: #fff0f0;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --border-strong: #9ca3af;
+  --accent: #0f766e;
+  --accent-dark: #0d5f59;
+  --accent-soft: #ecfdf5;
+  --green: #047857;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
   --red-border: #fecaca;
-  --level-info: #2563eb;
-  --level-success: #16a34a;
-  --level-warning: #f97316;
-  --level-error: #ef4444;
-  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  --tab-hover: #eef4fb;
+  --level-info: #0f766e;
+  --level-success: #047857;
+  --level-warning: #b45309;
+  --level-error: #b91c1c;
+  --shadow: none;
+  --tab-hover: #e5e7eb;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #10131a;
-  --panel: #181d27;
-  --panel-muted: #121720;
-  --field: #111722;
-  --text: #eef4ff;
-  --muted: #a5b1c5;
-  --border: #2c3647;
-  --border-strong: #435169;
-  --blue: #60a5fa;
-  --blue-dark: #3b82f6;
-  --blue-soft: #172a44;
-  --green: #4ade80;
+  --bg: #111827;
+  --panel: #1f2937;
+  --panel-muted: #1a2332;
+  --field: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #374151;
+  --border-strong: #4b5563;
+  --accent: #2dd4bf;
+  --accent-dark: #14b8a6;
+  --accent-soft: #134e4a;
+  --green: #34d399;
   --red: #f87171;
-  --red-soft: #2b171c;
-  --red-border: #7f2b36;
-  --level-info: #60a5fa;
-  --level-success: #4ade80;
-  --level-warning: #fb923c;
+  --red-soft: #450a0a;
+  --red-border: #7f1d1d;
+  --level-info: #2dd4bf;
+  --level-success: #34d399;
+  --level-warning: #fbbf24;
   --level-error: #f87171;
-  --shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
-  --tab-hover: #212b3a;
+  --shadow: none;
+  --tab-hover: #374151;
 }
 
 * {
@@ -56,7 +56,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 button,
@@ -70,14 +70,14 @@ button {
 
 .options-shell {
   width: min(720px, calc(100% - 32px));
-  margin: 38px auto;
+  margin: 36px auto;
 }
 
 header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 h1,
@@ -87,28 +87,31 @@ p {
 }
 
 h1 {
-  font-size: 26px;
-  line-height: 1.2;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 p {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--muted);
   line-height: 1.5;
+  font-size: 13px;
 }
 
 .logo {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #2b7df7 0%, #64b6ff 100%);
-  box-shadow: 0 12px 24px rgba(36, 115, 246, 0.24);
+  border-radius: 6px;
+  background: var(--accent);
 }
 
 .logo span,
@@ -119,52 +122,56 @@ p {
 }
 
 .logo span {
-  left: 8px;
-  top: 8px;
+  left: 6px;
+  top: 7px;
   color: #ffffff;
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .logo b {
-  right: 6px;
-  bottom: 6px;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
+  right: 5px;
+  bottom: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
   background: #ffffff;
-  color: #3d4b63;
-  font-size: 14px;
+  color: var(--accent);
+  font-size: 11px;
 }
 
 .panel {
-  margin-top: 16px;
-  padding: 20px;
+  margin-top: 12px;
+  padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--panel);
-  box-shadow: var(--shadow);
 }
 
 .settings-tabs {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 0;
+  padding: 0;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--panel);
-  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 .tab-button {
-  min-width: 92px;
-  height: 36px;
-  padding: 0 16px;
+  min-width: 88px;
+  height: 34px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
-  font-weight: 750;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tab-button + .tab-button {
+  border-left: 1px solid var(--border);
 }
 
 .tab-button:hover {
@@ -173,7 +180,7 @@ p {
 }
 
 .tab-button.is-active {
-  background: var(--blue);
+  background: var(--accent);
   color: #ffffff;
 }
 
@@ -189,8 +196,8 @@ p {
 
 .switch {
   position: relative;
-  width: 42px;
-  height: 24px;
+  width: 36px;
+  height: 20px;
   flex: 0 0 auto;
 }
 
@@ -204,70 +211,73 @@ p {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  border: 1px solid #95a3b7;
+  border: 1px solid var(--border-strong);
   background: var(--panel-muted);
 }
 
 .switch span::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 18px;
-  height: 18px;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
   border-radius: 999px;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
-  transition: 160ms ease;
+  border: 1px solid var(--border);
+  transition: 140ms ease;
 }
 
 .switch input:checked + span {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .switch input:checked + span::after {
-  transform: translateX(18px);
+  transform: translateX(16px);
+  border-color: transparent;
 }
 
 .rule-form {
   display: grid;
-  grid-template-columns: 1fr 120px;
-  gap: 10px;
-  margin-top: 16px;
+  grid-template-columns: 1fr 110px;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .rule-form input {
-  height: 42px;
-  padding: 0 13px;
+  height: 36px;
+  padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--field);
   color: var(--text);
   outline: none;
 }
 
 .rule-form input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(36, 115, 246, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
 }
 
 .rule-form button {
-  border: 1px solid var(--blue);
-  border-radius: 6px;
-  background: var(--blue);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
   color: #ffffff;
-  font-weight: 750;
+  font-weight: 600;
+  font-size: 13px;
 }
 
 .rule-form button:hover {
-  background: var(--blue-dark);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
 }
 
 .rules-list {
-  margin-top: 16px;
+  margin-top: 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -275,8 +285,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 12px;
   background: var(--field);
 }
 
@@ -285,22 +295,29 @@ p {
 }
 
 .rule-row strong {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .rule-row button {
-  border: 0;
-  border-radius: 6px;
-  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  border-radius: 4px;
+  background: transparent;
   color: var(--red);
-  font-weight: 750;
-  padding: 7px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.rule-row button:hover {
+  background: var(--red-soft);
 }
 
 .empty {
-  padding: 18px;
+  padding: 16px;
   color: var(--muted);
-  background: var(--field);
+  background: var(--panel-muted);
+  font-size: 13px;
 }
 
 .logs-heading {
@@ -311,26 +328,31 @@ p {
 }
 
 .logs-heading button {
-  height: 34px;
+  height: 32px;
   padding: 0 12px;
   border: 1px solid var(--red-border);
-  border-radius: 6px;
-  background: var(--red-soft);
+  border-radius: 4px;
+  background: transparent;
   color: var(--red);
-  font-weight: 750;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.logs-heading button:hover {
+  background: var(--red-soft);
 }
 
 .logs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .log-card {
-  min-height: 180px;
+  min-height: 160px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--field);
 }
@@ -340,47 +362,51 @@ p {
   align-items: center;
   gap: 8px;
   margin: 0;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--muted);
 }
 
 .log-card h3 span {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: var(--blue);
+  background: var(--accent);
 }
 
 .log-list {
   display: grid;
-  gap: 9px;
-  max-height: 240px;
+  gap: 8px;
+  max-height: 220px;
   overflow: auto;
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 .log-entry {
   display: grid;
-  gap: 3px;
+  gap: 2px;
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .log-entry code {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .log-entry small {
   color: var(--muted);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .log-empty {
-  padding: 12px 14px;
+  padding: 10px 12px;
   color: var(--muted);
+  font-size: 13px;
 }
 
 .level-info code,

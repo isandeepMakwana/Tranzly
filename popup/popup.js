@@ -252,14 +252,14 @@ function renderCurrentPage() {
 
   const matchRow = $(SELECTORS.matchRow);
   if (matchedRule) {
-    matchRow.innerHTML = '<span class="status-dot status-success"></span><span>Matches rule: ' + escapeHtml(matchedRule) + "</span>";
+    matchRow.innerHTML = '<span class="status-dot status-success"></span><span>Matched: ' + escapeHtml(matchedRule) + "</span>";
   } else {
     matchRow.innerHTML = '<span class="status-dot status-warning"></span><span>No matching rule</span>';
   }
 
   const translateButton = $(SELECTORS.translateButton);
   translateButton.disabled = isTranslating;
-  translateButton.innerHTML = `${icon("translate")}<span>${isTranslating ? "Translating..." : isTranslated ? "Translate again" : "Translate now"}</span>`;
+  translateButton.innerHTML = `${icon("translate")}<span>${isTranslating ? "Translating..." : isTranslated ? "Translate again" : "Translate"}</span>`;
 
   const secondaryButton = $(SELECTORS.secondaryButton);
   if (matchedRule) {
@@ -268,12 +268,12 @@ function renderCurrentPage() {
       ? "button button-secondary button-muted"
       : "button button-secondary";
     secondaryButton.dataset.action = "restore";
-    secondaryButton.innerHTML = `${icon("restore")}<span>Restore original</span>`;
+    secondaryButton.innerHTML = `${icon("restore")}<span>Restore</span>`;
   } else {
     secondaryButton.disabled = !getCurrentHostname();
     secondaryButton.className = "button button-secondary";
     secondaryButton.dataset.action = "add-domain";
-    secondaryButton.innerHTML = '<span>Add current domain</span>';
+    secondaryButton.innerHTML = "<span>Add domain</span>";
   }
 }
 
@@ -283,9 +283,8 @@ function renderRules() {
   if (!state.rules.length) {
     container.innerHTML = `
       <div class="empty-rules">
-        <div class="empty-icon">${icon("link")}</div>
-        <h3>No rules yet.</h3>
-        <p>Add part of a URL to start<br>automatic translation.</p>
+        <h3>No rules yet</h3>
+        <p>Add part of a URL to enable automatic translation.</p>
         <button id="empty-add-domain" type="button">Add current domain</button>
       </div>
     `;
@@ -398,7 +397,7 @@ function renderStatus() {
   card.className = "notice notice-success";
   card.querySelector(".notice-icon").innerHTML = icon("check");
   title.textContent = "Ready";
-  message.textContent = "Extension is active and waiting.";
+  message.textContent = "Waiting for matching pages.";
 }
 
 function render() {
