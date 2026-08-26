@@ -98,6 +98,10 @@ button:disabled {
   opacity: 0.55;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 svg {
   display: block;
   fill: none;
